@@ -1,0 +1,5 @@
+{
+  "appium:deviceName": "emulator-5554",
+  "appium:app": "./apps/sample.apk",
+  "appium:noReset": false
+}

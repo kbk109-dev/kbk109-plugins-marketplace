@@ -1,0 +1,6 @@
+{
+  "appium:deviceName": "iPhone",
+  "appium:platformVersion": "",
+  "appium:app": "./apps/sample.app",
+  "appium:noReset": false
+}

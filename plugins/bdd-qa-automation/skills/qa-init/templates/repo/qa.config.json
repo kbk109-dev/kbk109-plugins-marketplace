@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "service": "{{service}}",
+  "platforms": [],
+  "appium_mcp_version": "3.3.10",
+  "thresholds": {
+    "gate_repeat": 3,
+    "rewrite_max": 2,
+    "flaky_rerun_max": 3,
+    "rca_repeat_min": 3
+  },
+  "dispatch": {
+    "project": "",
+    "routes": {
+      "product-defect": {"issue_type": "Bug", "labels": ["qa-auto"]},
+      "env": {"issue_type": "Task", "labels": ["qa-infra"], "min_repeats": 2},
+      "unknown": {"issue_type": "Task", "labels": ["qa-triage"]},
+      "manual": {"issue_type": "Test Execution", "labels": ["qa-manual"]}
+    }
+  }
+}

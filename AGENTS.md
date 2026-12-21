@@ -104,6 +104,24 @@ echo '{"cwd":"/tmp/ca-fixture","agent_type":"project-conventions:commit-agent","
   | python3 -B $CG            # 무출력(commit-agent 자신)
 ```
 
+```bash
+# bdd-qa-automation — 서비스 저장소를 만들어 결정적 스크립트를 직접 돌린다. Gate 가 npm 의존성을 요구하는 G1·G2·G4 는
+# 여기서 돌리지 않는다 (node_modules 가 필요하다) — G3·G5·G6·G7 과 훅·전이 스크립트만 확인한다.
+Q=plugins/bdd-qa-automation/skills; R=$PWD; F=/tmp/qa-fixture
+python3 -B $Q/qa-init/scripts/init_repo.py --repo $F --service demo --platforms web --hook on   # JSON, created 43
+python3 -B $Q/qa-init/scripts/check_repo.py --repo $F; echo "exit=$?"                            # 점검 통과, exit=0
+python3 -B $Q/qa-init/scripts/install_appium_mcp.py --repo $F --force --dry-run                 # status installed, 실행할 명령 출력
+P='{"cwd":"'$F'","agent_type":"bdd-qa-automation:healer","tool_name":"Write","tool_input":{"file_path":"'$F'/features/a.feature","content":"x"}}'
+echo "$P" | python3 -B $F/.claude/hooks/qa_write_guard.py                                       # → permissionDecision: deny
+echo "$P" | python3 -B $F/.claude/hooks/qa_write_guard.py                                       # → deny — 재시도해도 계속 막힘
+echo "${P/bdd-qa-automation:healer/}" | python3 -B $F/.claude/hooks/qa_write_guard.py           # 무출력 (메인 세션은 통과)
+(cd $F && python3 -B .qa/scripts/gate.py --only G3,G7 --report $F/r.json)                       # Gate 통과
+(cd $F && python3 -B $R/$Q/orchestrate/scripts/transition.py reset \
+  && python3 -B $R/$Q/orchestrate/scripts/transition.py next)                                   # action invoke-agent, spec-analyst
+python3 -B $Q/qa-bootstrap/scripts/sheet_to_csv.py headers $F/docs/tc-mapping.csv               # {"headers": [...]}
+claude plugin validate plugins/bdd-qa-automation                                                # 스킬 11 · 에이전트 6 인식, 통과
+```
+
 `evals/evals.json` 은 공식 `claude plugin eval` CLI 가 읽는 포맷이 아니다(공식은 플러그인 루트
 `evals/<case>/prompt.md`+`graders/*.md`). 이 저장소의 `skill_name`/`evals[]` 스키마는
 `skill-creator:skill-creator` 플러그인 전용 커스텀 포맷이며, 케이스마다 서브에이전트 2개
@@ -138,6 +156,8 @@ scripts/slugify.py · skills/release-plan/scripts/slugify.py      # 깨짐
 `.claude/scripts/notion_api.py`)는 이 규칙의 대상이 아니다. 그 파일은 애초에 프로젝트
 루트 기준 고정 경로에 있으므로, 스킬이 `.claude/scripts/notion_api.py` 처럼 프로젝트
 상대 경로로 참조하는 것이 옳다 — `${CLAUDE_PLUGIN_ROOT}` 를 붙이면 오히려 틀린 경로가 된다.
+`bdd-qa-automation:qa-init` 이 서비스 저장소에 복사하는 `.qa/scripts/**` 도 같다 — CI 가 그 경로를
+직접 돌린다 (`validate-marketplace.sh` 검사 4 가 이 경로를 예외로 둔다).
 
 ### 2. 스킬 간 호출은 `<plugin>:<skill>` 네임스페이스
 
@@ -158,7 +178,7 @@ scripts/slugify.py · skills/release-plan/scripts/slugify.py      # 깨짐
 
 ## 스킬 아키텍처 — plan/impl 짝
 
-스킬 18개 중 다수가 **계획 스킬 + 구현 스킬** 짝으로 동작한다. 계획 스킬이 문서를 쓰고,
+스킬 29개 중 다수가 **계획 스킬 + 구현 스킬** 짝으로 동작한다. 계획 스킬이 문서를 쓰고,
 구현 스킬이 그 문서를 상태 저장소로 읽는다. 계획 문서 없이 구현 스킬을 부르면 거부한다.
 
 | 계획 | 산출 문서 | 구현 |
@@ -167,6 +187,11 @@ scripts/slugify.py · skills/release-plan/scripts/slugify.py      # 깨짐
 | `firebase-analytics-plan` | `docs/plan/GA_PLAN.md` | `firebase-analytics-impl` |
 | `firebase-crashlytics-plan` | `docs/plan/CRASHLYTICS_PLAN.md` | `firebase-crashlytics-impl` |
 | `release-plan` | Notion DB + `docs/skills/release-plan/{DB slug}/v{ver}/` | `release-impl` |
+
+`bdd-qa-automation` 은 다른 모양이다 — 진입 스킬 4개(`qa-init`·`qa-bootstrap`·`qa-scenario`·`qa-build`),
+작업 스킬 7개, 서브에이전트 6개로 이루어지고, 합격 판정은 서비스 저장소에 복사되는 스크립트(Gate G1~G7)가
+한다. 작업 스킬은 에이전트의 `skills:` 로 preload 되고 전이는 `orchestrate/scripts/transition.py` 가 정한다.
+설계 근거는 `plugins/bdd-qa-automation/docs/adr/0001-llm-writes-scripts-judge.md`.
 
 `release-workflow` 는 Notion 을 상태 저장소로(선택) 쓰고, 로컬 경로의 `{DB slug}` 를 반드시
 `slugify.py` 출력으로 정한다 — 모델이 kebab-case 를 직접 만들면 경로가 호출마다 달라진다.
@@ -261,7 +286,9 @@ soft 다 — 넘겨도 거부되지 않고 스킬 목록에서 잘릴 뿐이다.
 기본이 아닌 쪽에 `<기본 스킬>이 기본이다. 사용자가 <고유어>를 명시했을 때만 이 스킬` 을 넣는다.
 안 넣으면 두 스킬의 발화 조건이 겹쳐 라우팅이 프롬프트 문구 운에 좌우된다.
 현재 대상: `admob-impl-harness`(기본 `admob-impl`) · `refresh-agent-rules`(기본
-`init-agent-rules`) · `fix-plan-impl`(기본 `release-plan`+`release-impl`).
+`init-agent-rules`) · `fix-plan-impl`(기본 `release-plan`+`release-impl`) · `bdd-qa-automation` 의
+작업 스킬 7개(`orchestrate`·`spec-analyze`·`scenario-write`·`screen-explore`·`step-implement`·
+`failure-triage`·`locator-heal`, 기본은 진입 스킬 `qa-scenario`·`qa-build`).
 
 **예산 — `validate-marketplace.sh` 검사 6 이 강제한다.**
 
@@ -299,11 +326,12 @@ soft 다 — 넘겨도 거부되지 않고 스킬 목록에서 잘릴 뿐이다.
   (설계 근거는 그 플러그인 README).
   **예외** — 이 ③ 은 플러그인이 번들해 **모든 프로젝트**에 뜨는 훅을 전제로 한다.
   `project-conventions:init-agent-rules` 가 사용자의 명시적 옵트인에 따라 **그 프로젝트에만**
-  설치하는 `notion_mcp_gate.py` 와 `commit_agent_gate.py` 는 전역 발화가 아니므로 이 요구사항의
-  적용 대상이 아니다 — 탈출구 없이 영구 차단해도 된다(단, `notion_mcp_gate.py` 는 토큰을 구할
+  설치하는 `notion_mcp_gate.py` 와 `commit_agent_gate.py`, 그리고 `bdd-qa-automation:qa-init` 이 같은
+  방식으로 설치하는 `qa_write_guard.py`(`qa.config.json` 이 있는 저장소에서만 발화)는 전역 발화가
+  아니므로 이 요구사항의 적용 대상이 아니다 — 탈출구 없이 영구 차단해도 된다(단, `notion_mcp_gate.py` 는 토큰을 구할
   수 있을 때만, `commit_agent_gate.py` 는 규칙이 설치된 프로젝트에서만 발화 — 대체 경로 없이
   막지 않는다는 ①②는 그대로 지킨다).
-- **`commands/`** — 18개 전부 스킬이고 스킬은 이미 `/plugin:skill` 로 호출된다. 래퍼는 중복이다.
+- **`commands/`** — 29개 전부 스킬이고 스킬은 이미 `/plugin:skill` 로 호출된다. 래퍼는 중복이다.
 
 ## 버전 관리
 
