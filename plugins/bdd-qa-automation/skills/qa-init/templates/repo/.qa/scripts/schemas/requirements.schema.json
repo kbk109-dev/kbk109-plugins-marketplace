@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": ["schema_version", "requirements", "open_questions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source": {"type": "string"},
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$"},
+          "title": {"type": "string"},
+          "source": {"type": "string"},
+          "platforms": {"type": "array", "items": {"enum": ["android", "ios", "web", "sdk"]}}
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requirement", "question"],
+        "properties": {"requirement": {"type": "string"}, "question": {"type": "string"}}
+      }
+    }
+  }
+}

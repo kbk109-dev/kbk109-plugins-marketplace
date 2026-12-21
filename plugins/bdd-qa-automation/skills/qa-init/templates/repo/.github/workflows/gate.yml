@@ -1,0 +1,42 @@
+# PR 마다 결정적 Gate 를 돈다. LLM 이 없다 — 판정은 .qa/scripts/gate.py 가 한다.
+# 이 잡(`gate`)을 필수 체크로 지정하는 법: docs/branch-protection.md
+name: gate
+on:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      # 에이전트 브랜치는 qa/<agent>/<주제> (시나리오 PR 은 qa/features/<주제>, 코드 PR 은 qa/build/<주제>) — 그 PR 에서만 G5(쓰기 범위)를 본다.
+      - name: Gate G1·G2·G3·G6·G7 (+ 에이전트 브랜치면 G4·G5)
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          AGENT=""
+          case "${{ github.head_ref }}" in
+            qa/features/*) AGENT="spec-analyst,scenario-author";;
+            qa/build/*) AGENT="screen-explorer,automation-engineer";;
+            qa/*/*) AGENT="$(echo "${{ github.head_ref }}" | cut -d/ -f2)";;
+          esac
+          if [ -n "$AGENT" ]; then
+            python3 -B .qa/scripts/gate.py --agent "$AGENT" --base "$BASE" --platform web
+          else
+            python3 -B .qa/scripts/gate.py --only G1,G2,G3,G6,G7
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gate-report
+          path: .orchestrator/gate-report.json
+          if-no-files-found: ignore

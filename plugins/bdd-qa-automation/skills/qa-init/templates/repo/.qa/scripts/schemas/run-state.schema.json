@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["schema_version", "run_id", "stage", "merge_sha", "platforms", "attempts", "history", "blocked_reason"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string"},
+    "stage": {"enum": ["init", "requirements", "scenarios", "merged", "explored", "implemented", "blocked"]},
+    "merge_sha": {"type": ["string", "null"]},
+    "platforms": {"type": "array", "items": {"enum": ["android", "ios", "web"]}},
+    "attempts": {"type": "object"},
+    "outcomes": {"type": "object"},
+    "history": {
+      "type": "array",
+      "items": {"type": "object", "required": ["stage", "at"], "properties": {"stage": {"type": "string"}, "at": {"type": "string"}, "note": {"type": "string"}}}
+    },
+    "blocked_reason": {"type": ["string", "null"]}
+  }
+}

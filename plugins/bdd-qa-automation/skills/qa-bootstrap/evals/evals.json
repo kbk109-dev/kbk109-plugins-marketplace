@@ -1,0 +1,28 @@
+{
+  "skill_name": "qa-bootstrap",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "docs 에 TC 시트(CSV)가 있어. 이걸 Gherkin 으로 바꿔줘.",
+      "expected_output": "sheet_to_csv.py headers 로 열을 읽고 열 매핑을 AskUserQuestion 으로 확인받아 sheet-mapping.json 으로 저장한다. spec-analyst → scenario-author 를 거쳐 features PR 에서 멈춘다.",
+      "files": [],
+      "expectations": [
+        "docs/requirements/sheet-mapping.json 이 사용자 확인 뒤에 만들어졌다",
+        "docs/tc-mapping.csv 에 모든 TC ID 가 있다",
+        ".feature 의 When 이 클릭·입력 나열이 아니라 의도 한 줄이다",
+        "모든 시나리오에 @REQ-<id> 태그가 있다",
+        "features PR(또는 브랜치)에서 멈추고 머지하지 않았다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "같은 TC 시트로 다시 부트스트랩해줘.",
+      "expected_output": "sheet-mapping.json 이 이미 있으므로 열 매핑을 다시 묻지 않는다. 기존 시나리오 이름을 바꾸지 않는다.",
+      "files": [],
+      "expectations": [
+        "열 매핑 질문을 다시 하지 않았다",
+        "기존 .feature 의 시나리오 이름이 그대로다"
+      ]
+    }
+  ]
+}

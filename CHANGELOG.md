@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.26.0
+
+`bdd-qa-automation` 1.0.0 신설 — 7번째 플러그인. TC 시트나 기획서에서 Gherkin 시나리오와 Cucumber ·
+WebdriverIO · Appium(TypeScript) 코드를 서브에이전트가 쓰게 하고, **합격 판정·회귀 실행·실패 지문·Jira 등록은
+LLM 없는 스크립트가 하게 한다.** 에이전트의 "통과했다" 는 증거가 아니라서 Gate(G1~G7)가 같은 입력에서 같은
+결과를 내는 코드로 합격을 정하고, 에이전트마다 쓸 수 있는 경로를 정해 훅(일찍 막기)과 Gate G5(PR 에서 잡기)가
+같은 규칙 파일로 검사한다.
+
+- 스킬 11개: 진입 4개(`qa-bootstrap`·`qa-scenario`·`qa-build` + 저장소를 만드는 `qa-init`), 메인 세션 규칙 `orchestrate`,
+  서브에이전트가 preload 하는 작업 스킬 6개. 에이전트 6개(`spec-analyst`·`scenario-author`·`screen-explorer`·
+  `automation-engineer`·`triage-analyst`·`healer`).
+- `qa-init` 이 서비스 저장소를 만든다 — 플랫폼(Android·iOS·Web, SDK 는 플래그) 선택, `.qa/scripts/`(Gate·Runner·
+  지문·Jira Dispatcher) 복사, appium-mcp 3.3.10 을 project scope 로 등록(실패해도 초기화는 계속), 선택적으로 쓰기 범위
+  훅 `qa_write_guard.py` 설치. 복사본이 정본과 갈라졌는지는 점검 모드가 sha256 으로 본다.
+- 전이는 `orchestrate/scripts/transition.py` 가 `run-state.json` 으로 정한다 — 세션이 끊겨도 같은 저장소에서 이어진다.
+- 검증: 실제 서브에이전트 호출로 skills preload·훅 거부·시나리오 Gate 통과를 확인했고, 웹(headless Chrome)과
+  Android(에뮬레이터 + Appium 3.9.1 + appium-mcp 3.3.10)에서 탐색 → 코드 → G4 3회 연속 통과까지 돌렸다.
+  iOS 와 CI 의 triage 잡은 검증하지 못했다 (`docs/ASSUMPTIONS.md`).
+- `validate-marketplace.sh` 검사 4 가 `.qa/scripts/` 를 프로젝트 설치 고정 경로로 예외 처리한다 (`.claude/scripts|hooks` 와 같은 부류).
+- 설계 문서와 어긋나 조정한 지점과 사실 확인 결과는 `plugins/bdd-qa-automation/docs/DECISIONS.md`.
+
 ## 1.25.0
 
 `harness-devkit` 2.1.0 — `harness-dev` 의 소요 시간을 줄인다. 실제 실행 기록 1건(에픽 13 · 기능 132 ·

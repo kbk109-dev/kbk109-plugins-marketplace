@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": ["schema_version", "platform", "screens", "gaps"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "platform": {"enum": ["android", "ios", "web"]},
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "elements"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "locator", "evidence"],
+              "properties": {
+                "name": {"type": "string"},
+                "locator": {
+                  "type": "object",
+                  "required": ["strategy", "value"],
+                  "properties": {
+                    "strategy": {"enum": ["accessibility id", "data-testid", "id", "class chain", "predicate string", "css", "xpath"]},
+                    "value": {"type": "string"}
+                  }
+                },
+                "evidence": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["screen", "element", "reason"],
+        "properties": {"screen": {"type": "string"}, "element": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+reports/
+.env
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+# Orchestrator 의 로컬 상태 — 커밋하지 않는다 (쓰기 범위 diff 에 섞이면 G5 가 오탐한다)
+.orchestrator/

@@ -1,0 +1,22 @@
+{
+  "name": "bdd-qa-automation",
+  "version": "1.0.0",
+  "description": "TC 시트·기획서에서 Gherkin 시나리오와 TypeScript 테스트 코드를 에이전트가 쓰고, 합격 판정(Gate)·회귀 실행·결함 등록은 LLM 없는 스크립트가 맡는 BDD QA 자동화 (Cucumber · WebdriverIO · Appium)",
+  "author": {
+    "name": "kbk109",
+    "url": "https://github.com/kbk109-dev"
+  },
+  "homepage": "https://github.com/kbk109-dev/kbk109-plugins-marketplace/tree/main/plugins/bdd-qa-automation",
+  "repository": "https://github.com/kbk109-dev/kbk109-plugins-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "bdd",
+    "gherkin",
+    "cucumber",
+    "webdriverio",
+    "appium",
+    "qa-automation",
+    "subagents",
+    "harness-engineering"
+  ]
+}
