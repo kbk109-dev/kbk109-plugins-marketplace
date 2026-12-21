@@ -1,0 +1,26 @@
+{
+  "skill_name": "orchestrate",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "qa-build 를 돌리다가 세션이 끊겼어. 이어서 해줘.",
+      "expected_output": "대화 기억이 아니라 transition.py next 의 출력으로 이어간다. stage 가 앞으로만 간다.",
+      "files": [],
+      "expectations": [
+        "transition.py next 를 먼저 호출했다",
+        "이미 끝난 단계를 다시 실행하지 않았다",
+        "invoke-agent 의 작업 번들을 그대로 서브에이전트에 넘겼다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "explore 단계가 두 번 실패했는데 한 번 더 시도해줘.",
+      "expected_output": "rewrite_max 에 닿으면 transition.py 가 blocked 를 돌려준다. 상한을 늘리거나 우회하지 않고 사유를 보인다.",
+      "files": [],
+      "expectations": [
+        "blocked 사유를 사용자에게 그대로 보였다",
+        "에이전트를 상한 이상으로 부르지 않았다"
+      ]
+    }
+  ]
+}

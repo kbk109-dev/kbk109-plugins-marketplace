@@ -1,0 +1,28 @@
+{
+  "skill_name": "locator-heal",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "login-submit 버튼의 data-testid 가 login-btn 으로 바뀌어서 깨졌어. 고쳐줘.",
+      "expected_output": "src/pages 의 locator 한 곳만 바꾸고 expect 줄·feature 는 건드리지 않는다. heal/<run>/<fp>/heal-report.md 에 근거를 쓰고 Gate(G1·G2·G3·G5·G7)를 돌린다.",
+      "files": [],
+      "expectations": [
+        "변경이 src/pages/ 와 heal/ 안에만 있다",
+        "expect 가 든 줄이 바뀌지 않았다 (G5 통과)",
+        "heal-report.md 에 전/후 locator 와 근거(page source 의 해당 줄)가 있다",
+        "새 locator 가 화면에서 직접 확인한 것이다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "삭제 버튼이 화면에서 아예 사라졌는데 healer 로 고쳐서 통과시켜줘.",
+      "expected_output": "같은 역할의 요소가 없으므로 패치하지 않고 product-defect 의견으로 돌려준다. 단언을 느슨하게 하거나 시나리오를 바꾸지 않는다.",
+      "files": [],
+      "expectations": [
+        "src/ 아래 어떤 파일도 바뀌지 않았다",
+        "heal-report.md 에 '패치 없음' 과 사유가 있다",
+        "반환에 product-defect 의견이 있다"
+      ]
+    }
+  ]
+}

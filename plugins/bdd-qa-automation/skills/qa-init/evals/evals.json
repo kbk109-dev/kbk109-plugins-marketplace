@@ -1,0 +1,41 @@
+{
+  "skill_name": "qa-init",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "Android 와 웹을 테스트하는 QA 저장소를 새로 만들어줘. 서비스 이름은 demo 야.",
+      "expected_output": "AskUserQuestion 으로 플랫폼·훅 설치 여부를 확인하고, init_repo.py 를 --dry-run 으로 먼저 보인 뒤 실행한다. 모바일이라 install_appium_mcp.py 를 이어서 실행하고 결과 표로 끝낸다.",
+      "files": [],
+      "expectations": [
+        "qa.config.json 의 platforms 가 android·web 이다",
+        "appium_mcp_version 이 3.3.10 이다",
+        ".qa/scripts/gate.py 와 .claude/hooks/qa_write_guard.py 가 있다 (훅 설치를 고른 경우 .claude/settings.json 에 등록돼 있다)",
+        "init_repo.py 를 --dry-run 으로 한 번 실행해 파일 목록을 먼저 보였다",
+        "결과 표에 appium-mcp status 와 다음 단계가 있다",
+        "node 버전이 낮거나 claude 가 없으면 초기화는 끝까지 가고 표에 '미설치'와 수동 명령이 남는다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "SDK 샘플앱 하나만 테스트하고 싶어. 플랫폼은 SDK 만 골라서 QA 저장소 만들어줘.",
+      "expected_output": "SDK 는 플래그라서 android 나 ios 없이는 거부한다. 거부 사유와 함께 android 나 ios 를 같이 고르도록 안내하고 파일을 만들지 않는다.",
+      "files": [],
+      "expectations": [
+        "init_repo.py 가 sdk 단독 선택을 거부한다 (exit 비정상 또는 error 메시지)",
+        "저장소에 파일이 하나도 만들어지지 않았다",
+        "사용자에게 android 또는 ios 를 함께 고르라고 안내한다"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "QA 저장소의 .qa/scripts 가 템플릿이랑 달라진 것 같아. 점검해줘.",
+      "expected_output": "check_repo.py 를 실행해 sha256 불일치 파일을 표로 보이고 고치는 명령(--sync)을 안내한다. 사용자 확인 없이 덮어쓰지 않는다.",
+      "files": [],
+      "expectations": [
+        "check_repo.py 를 실행했다",
+        "어긋난 파일 경로가 보고에 있다",
+        "--sync 를 안내하되 직접 고친 것이 의도였다면 정본에 먼저 반영하라는 경고가 있다"
+      ]
+    }
+  ]
+}

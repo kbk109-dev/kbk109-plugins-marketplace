@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": ["schema_version", "run_id", "totals", "groups"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string"},
+    "totals": {"type": "object", "required": ["scenarios", "failed", "groups"]},
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fingerprint", "step", "error", "screen", "count", "scenarios"],
+        "properties": {
+          "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+          "step": {"type": "string"},
+          "error": {"type": "string"},
+          "screen": {"type": "string"},
+          "count": {"type": "integer", "minimum": 1},
+          "scenarios": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "object", "required": ["platform", "feature", "name", "artifacts"]}
+          }
+        }
+      }
+    }
+  }
+}

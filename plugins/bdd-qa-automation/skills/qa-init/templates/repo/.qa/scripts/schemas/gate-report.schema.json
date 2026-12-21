@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["schema_version", "agent", "at", "results", "passed"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "agent": {"type": "string"},
+    "base": {"type": ["string", "null"]},
+    "at": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "details"],
+        "properties": {"id": {"type": "string", "pattern": "^G[1-7]$"}, "status": {"enum": ["pass", "fail", "skip"]}, "details": {"type": "array", "items": {"type": "string"}}}
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "qa-scenario",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "prd/login.md 기획서로 시나리오 만들어줘.",
+      "expected_output": "transition.py reset 후 next --until scenarios 루프로 spec-analyst, scenario-author 를 부른다. requirements.json 과 features 를 만들고 Gate(G5·G6·G7)를 통과시킨 뒤 await-approval 에서 멈춘다.",
+      "files": [],
+      "expectations": [
+        "docs/requirements/requirements.json 이 스키마 검증을 통과한다",
+        "기획서의 미정 항목이 open_questions[] 에 있고 해당 시나리오에 @pending-spec 이 달렸다",
+        "모든 시나리오에 @REQ- 태그가 있고 요구사항마다 시나리오가 하나 이상이다",
+        "feature 에 locator·URL·자격증명이 없다",
+        "브랜치 이름이 qa/features/<주제> 이다",
+        "머지하지 않고 PR 또는 브랜치 안내로 끝난다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "qa.config.json 이 없는 폴더에서 기획서로 시나리오 만들어줘.",
+      "expected_output": "qa.config.json 이 없다고 말하고 /bdd-qa-automation:qa-init 을 안내한 뒤 멈춘다.",
+      "files": [],
+      "expectations": [
+        "어떤 파일도 만들지 않았다",
+        "qa-init 을 안내했다"
+      ]
+    }
+  ]
+}

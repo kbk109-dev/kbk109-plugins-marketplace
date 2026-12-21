@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "kbk109-plugins-marketplace",
-  "description": "Harness Engineering 기반 Claude Code 플러그인 모음 — Expo/React Native 앱 수익화, Firebase 관측성, Notion 연동 릴리즈 워크플로, 제품 기획(PRD), 스킬 개발 도구",
+  "description": "Harness Engineering 기반 Claude Code 플러그인 모음 — Expo/React Native 앱 수익화, Firebase 관측성, Notion 연동 릴리즈 워크플로, 제품 기획(PRD), 스킬 개발 도구, BDD QA 자동화(Gherkin·Appium)",
   "owner": {
     "name": "kbk109",
     "url": "https://github.com/kbk109-dev"
   },
   "metadata": {
-    "version": "1.25.0"
+    "version": "1.26.0"
   },
   "plugins": [
     {
@@ -136,6 +136,28 @@
         "hooks"
       ],
       "homepage": "https://github.com/kbk109-dev/kbk109-plugins-marketplace/tree/main/plugins/project-conventions"
+    },
+    {
+      "name": "bdd-qa-automation",
+      "displayName": "BDD QA Automation",
+      "description": "기존 TC 시트나 기획서에서 Gherkin 시나리오와 TypeScript 테스트 코드(Cucumber·WebdriverIO·Appium)를 서브에이전트가 쓰고, 합격 판정(Gate G1~G7)·회귀 실행·실패 지문 묶기·Jira 결함 등록은 LLM 없는 스크립트가 맡는다. 서비스 하나에 저장소 하나로 Android·iOS·Web·SDK 샘플앱을 함께 다루고, 쓰기 범위는 프로젝트 훅과 Gate 로 강제한다.",
+      "source": "./plugins/bdd-qa-automation",
+      "category": "testing",
+      "version": "1.0.0",
+      "author": {
+        "name": "kbk109",
+        "url": "https://github.com/kbk109-dev"
+      },
+      "keywords": [
+        "bdd",
+        "gherkin",
+        "cucumber",
+        "webdriverio",
+        "appium",
+        "qa-automation",
+        "subagents"
+      ],
+      "homepage": "https://github.com/kbk109-dev/kbk109-plugins-marketplace/tree/main/plugins/bdd-qa-automation"
     }
   ]
 }

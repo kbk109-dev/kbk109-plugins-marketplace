@@ -1,0 +1,28 @@
+{
+  "skill_name": "failure-triage",
+  "evals": [
+    {
+      "id": "1",
+      "prompt": "회귀가 실패했어. reports/r2 를 triage 해줘.",
+      "expected_output": "triage_prep.py bundle 로 묶음별 아티팩트를 읽고 triage.json 을 쓴다. 근거 없는 묶음은 unknown 이고 RCA 는 rca-needed 가 돌려준 지문에만 쓴다.",
+      "files": [],
+      "expectations": [
+        "triage/r2/triage.json 이 스키마 검증을 통과한다",
+        "모든 묶음에 hypothesis, evidence[], confidence 가 있다",
+        "아티팩트가 없는 묶음을 locator-drift 로 분류하지 않았다",
+        "RCA 파일이 rca-needed 의 needed 목록에 있는 지문에만 있다",
+        "코드·시나리오를 고치지 않았고 이슈를 만들지 않았다"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "목록 개수가 3개여야 하는데 2개로 나와서 실패했어. 분류해줘.",
+      "expected_output": "요소는 있는데 값이 다르므로 product-defect 다. locator-drift 로 분류하지 않는다.",
+      "files": [],
+      "expectations": [
+        "category 가 product-defect 이다",
+        "evidence 에 아티팩트에서 읽은 사실이 있다"
+      ]
+    }
+  ]
+}
