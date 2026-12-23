@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.0
+
+`matt-pocock-bots` 1.0.0 신설 — 8번째 플러그인. [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 의
+인터뷰·스펙·티켓·구현·리뷰·회고 흐름을 Orca Bot 6개(`matt-lead` + 역할 봇 5)로 운영한다. 사용자 전용이라 봇이
+부를 수 없는 스킬(`setup-matt-pocock-skills`·`to-spec`·`to-tickets`·`implement-spec`·`retro`)은 봇 전용 스킬로
+옮겼다(원본 MIT 고지는 플러그인의 `LICENSE`).
+
+- 플러그인 스킬은 `install-bots` 1개. 봇 정의는 `bots/` 에 있어 설치해도 세션 컨텍스트에 실리지 않는다.
+
 ## 1.26.0
 
 `bdd-qa-automation` 1.0.0 신설 — 7번째 플러그인. TC 시트나 기획서에서 Gherkin 시나리오와 Cucumber ·
