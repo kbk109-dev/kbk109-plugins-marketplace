@@ -2,10 +2,10 @@
 
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Marketplace](https://img.shields.io/badge/marketplace-1.26.0-blue)](./docs/release/v1.26.0.md)
-[![Plugins](https://img.shields.io/badge/plugins-7-informational)](./plugins)
+[![Plugins](https://img.shields.io/badge/plugins-8-informational)](./plugins)
 
-직접 제작한 Claude Code 커스텀 플러그인 모음. Harness Engineering 원칙으로 집필한 스킬 29개를
-도메인별 7개 플러그인으로 묶어 배포한다.
+직접 제작한 Claude Code 커스텀 플러그인 모음. Harness Engineering 원칙으로 집필한 스킬 30개를
+도메인별 8개 플러그인으로 묶어 배포한다.
 
 > **Harness Engineering** — 에이전트 = 모델 + 하네스. 모델이 성능의 상한선이라면, 하네스는
 > 그 상한선에 얼마나 근접하는지를 결정한다. 여기 실린 스킬들은 LLM의 5가지 구조적 실패 모드
@@ -49,6 +49,7 @@
 | [`product-planning`](./plugins/product-planning) | 1 | 문서·회의록 → PRD 10개 섹션 정규화 (Notion 은 선택) |
 | [`bdd-qa-automation`](./plugins/bdd-qa-automation) | 11 | TC 시트·기획서 → Gherkin → Cucumber·WebdriverIO·Appium 코드를 서브에이전트 6개가 쓰고, 합격 판정·회귀 실행·실패 지문·Jira 등록은 LLM 없는 스크립트(Gate G1~G7)가 한다. appium-mcp 로 화면을 탐색한다 |
 | [`project-conventions`](./plugins/project-conventions) | 4 | AGENTS.md 단일 소스화, Claude·Cursor 규칙(git 워크플로, 선택적 Notion 토큰 API 강제, 선택적 커밋 서브에이전트 강제) 동기화, dev→main 릴리스 자동화. 이관 전 본문을 200줄 목표로 다듬는다. 생성물인 `.mdc` 사본·설치 스크립트가 원본과 갈라졌는지 바이트 단위로 검사한다 |
+| [`matt-pocock-bots`](./plugins/matt-pocock-bots) | 1 | Matt Pocock skills 흐름을 Orca Bot 6개로 운영. 스킬은 봇에 설정을 설치한다 |
 
 ## 스킬 전체 목록
 
@@ -115,6 +116,12 @@
 
 > 사용 가이드: [docs/guide/project-conventions.md](./docs/guide/project-conventions.md) — 왜 쓰는지, 쓰면 저장소가 어떻게 바뀌는지
 
+### matt-pocock-bots
+
+| 스킬 | 트리거 예 | references |
+|---|---|---|
+| `install-bots` | "matt 봇 설치" | — |
+
 ## 선행 요건
 
 스킬마다 다르다. 플러그인별 README 에 정리해 두었다.
@@ -129,6 +136,7 @@
 | `python3` | release-workflow, product-planning, project-conventions, harness-devkit, bdd-qa-automation |
 | Node `>=22.23.4 <23` · `>=24.22.1 <25` · `>=26.12.1`, Android SDK(`ANDROID_HOME`), Chrome, [appium-mcp](https://github.com/appium/appium-mcp) 3.3.10 (`qa-init` 이 등록) | bdd-qa-automation (플랫폼에 따라) |
 | EAS CLI (`eas`) | expo-app-kit (ota-hotfix) |
+| Orca, `mattpocock-skills` 플러그인, `gh` 로그인, `python3` | matt-pocock-bots |
 | 프로젝트 `CLAUDE.md` | project-conventions (init-agent-rules), harness-devkit (dev-monitor) |
 
 ## 개발

@@ -7,7 +7,7 @@
     "url": "https://github.com/kbk109-dev"
   },
   "metadata": {
-    "version": "1.26.0"
+    "version": "1.27.0"
   },
   "plugins": [
     {
@@ -158,6 +158,26 @@
         "subagents"
       ],
       "homepage": "https://github.com/kbk109-dev/kbk109-plugins-marketplace/tree/main/plugins/bdd-qa-automation"
+    },
+    {
+      "name": "matt-pocock-bots",
+      "displayName": "Matt Pocock Bots",
+      "description": "Matt Pocock skills 흐름(인터뷰·스펙·티켓·구현·리뷰·회고)을 Orca Bot 6개(오케스트레이터 1 + 역할 봇 5)로 운영한다. 사용자는 matt-lead 하고만 대화하고 단계 전환마다 승인한다. mattpocock-skills 플러그인과 Orca 가 필요하다",
+      "source": "./plugins/matt-pocock-bots",
+      "category": "development",
+      "version": "1.0.0",
+      "author": {
+        "name": "kbk109",
+        "url": "https://github.com/kbk109-dev"
+      },
+      "keywords": [
+        "orca",
+        "bots",
+        "orchestration",
+        "mattpocock-skills",
+        "multi-agent"
+      ],
+      "homepage": "https://github.com/kbk109-dev/kbk109-plugins-marketplace/tree/main/plugins/matt-pocock-bots"
     }
   ]
 }
